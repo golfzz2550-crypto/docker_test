@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แผนกเทคโนโลยีสารสนเทศ | วิทยาลัยอาชีวศึกษานครศรีธรรมราช</title>
+    <meta name="description" content="แผนกเทคโนโลยีสารสนเทศ วิทยาลัยอาชีวศึกษานครศรีธรรมราช พัฒนานักเทคโนโลยีสารสนเทศและโปรแกรมเมอร์รุ่นใหม่ ด้วยมาตรฐานการศึกษาระดับสากล">
+    
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Dynamic Canvas & Ambient Background -->
+    <canvas id="particle-canvas"></canvas>
+    <div class="ambient-glow ambient-1"></div>
+    <div class="ambient-glow ambient-2"></div>
+
+    <div class="app-wrapper">
+
+        <!-- ==========================================================================
+             NAVIGATION BAR (Cybernetic Hologram Navbar - 2 Menus: หน้าแรก & หน้าเกี่ยวกับฉัน)
+             ========================================================================== -->
+        <header class="cyber-header">
+            <nav class="navbar" id="main-navbar">
+                <!-- Brand Logo with Cyber Glow -->
+                <a href="#home" class="brand-logo" data-tab="home">
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <div class="brand-text">
+                        <span>IT<span style="color:var(--primary);">อาชีวนครศรีฯ</span></span>
+                        <span class="brand-badge">NVC</span>
+                    </div>
+                </a>
+
+                <!-- Futuristic Cyber Pill Navigation (2 Menus: หน้าแรก & หน้าเกี่ยวกับฉัน) -->
+                <div class="nav-links-container">
+                    <div class="nav-pill-glow" id="nav-pill"></div>
+                    <ul class="nav-links" id="nav-links">
+                        <li>
+                            <button class="nav-btn active" data-tab="home" id="nav-home">
+                                <i class="fa-solid fa-house"></i>
+                                <span class="nav-text">หน้าแรก</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="nav-btn" data-tab="about" id="nav-about">
+                                <i class="fa-solid fa-user-astronaut"></i>
+                                <span class="nav-text">หน้าเกี่ยวกับฉัน</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Right Side Actions: SFX Sound Toggle, System Status & Hamburger Mobile -->
+                <div class="nav-actions">
+                    <!-- Sci-Fi Audio Synthesizer Sound Toggle -->
+                    <button class="sfx-toggle-btn active" id="sfx-toggle" title="เปิด/ปิด เสียงเอฟเฟกต์ ไซไฟ (SFX)">
+                        <i class="fa-solid fa-volume-high" id="sfx-icon"></i>
+                        <span class="sfx-status">SFX ON</span>
+                    </button>
+
+                    <!-- System Status Badge -->
+                    <div class="nav-status-badge">
+                        <span class="pulse-dot"></span>
+                        <span class="status-text">IT.ONLINE</span>
+                    </div>
+
+                    <!-- Cyber Hamburger Menu Button for Responsive Screens -->
+                    <button class="hamburger-btn" id="hamburger-toggle" aria-label="Toggle Navigation Menu">
+                        <span class="bar bar-1"></span>
+                        <span class="bar bar-2"></span>
+                        <span class="bar bar-3"></span>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Responsive Mobile Glass Drawer Overlay -->
+            <div class="mobile-menu-overlay" id="mobile-menu">
+                <div class="mobile-menu-content">
+                    <div class="mobile-menu-header">
+                        <div class="mobile-brand">
+                            <i class="fa-solid fa-laptop-code text-primary"></i> IT อาชีวนครศรีฯ
+                        </div>
+                        <button class="mobile-close-btn" id="mobile-close" aria-label="Close Mobile Menu">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    
+                    <ul class="mobile-nav-links">
+                        <li>
+                            <button class="mobile-nav-btn active" data-tab="home">
+                                <span class="m-icon"><i class="fa-solid fa-house"></i></span>
+                                <span class="m-text">หน้าแรก</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="mobile-nav-btn" data-tab="about">
+                                <span class="m-icon"><i class="fa-solid fa-user-astronaut"></i></span>
+                                <span class="m-text">หน้าเกี่ยวกับฉัน</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="mobile-menu-footer">
+                        <div class="mobile-status">
+                            <span class="pulse-dot"></span> IT NVC NODE // PORT 3000
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==========================================================================
+             HOME SECTION (หน้าแรก - แผนกเทคโนโลยีสารสนเทศ วิทยาลัยอาชีวศึกษานครศรีธรรมราช)
+             ========================================================================== -->
+        <main>
+            <section id="home" class="content-section active">
+                <div class="container">
+                    
+                    <!-- Hero Section -->
+                    <div class="hero-grid">
+                        <div class="hero-text-box">
+                            <div class="hero-badge">
+                                <span class="pulse-dot"></span>
+                                แผนกเทคโนโลยีสารสนเทศ • วิทยาลัยอาชีวศึกษานครศรีธรรมราช
+                            </div>
+                            <h1 class="hero-title">
+                                ก้าวสู่อนาคตดิจิทัล <br>
+                                <span class="gradient-text">แผนกเทคโนโลยีสารสนเทศ</span>
+                            </h1>
+                            <p class="hero-desc">
+                                มุ่งเน้นสร้างสรรค์นักเทคโนโลยีมืออาชีพ พัฒนาทักษะการเขียนโปรแกรม (Fullstack Software), ระบบเครือข่ายคอมพิวเตอร์ (Network & Cloud System) และวิศวกรรมข้อมูลไซเบอร์ ด้วยการเรียนการสอนเน้นปฏิบัติจริง รองรับตลาดอุตสาหกรรมเทคโนโลยียุคใหม่
+                            </p>
+                            <div class="hero-actions">
+                                <button class="btn btn-primary" data-tab="about">
+                                    <i class="fa-solid fa-graduation-cap"></i> สำรวจหลักสูตร IT
+                                </button>
+                                <button class="btn btn-secondary" data-tab="about">
+                                    <i class="fa-solid fa-user-astronaut"></i> หน้าเกี่ยวกับฉัน
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="hero-visual">
+                            <div class="glass-card-hero">
+                                <div class="hero-img-box">
+                                    <img src="assets/it_nvc_hero.jpg" alt="แผนกเทคโนโลยีสารสนเทศ วิทยาลัยอาชีวศึกษานครศรีธรรมราช">
+                                </div>
+                                <div class="hero-card-info">
+                                    <div>
+                                        <h4 style="font-family:var(--font-heading); font-size:1.1rem; font-weight:700;">IT Department NVC</h4>
+                                        <p style="font-size:0.85rem; color:var(--text-muted);">วิทยาลัยอาชีวศึกษานครศรีธรรมราช</p>
+                                    </div>
+                                    <div class="status-badge">
+                                        <i class="fa-solid fa-check-circle"></i> ISO / VOCATIONAL
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Stats -->
+                    <div class="stats-bar">
+                        <div class="stat-card clickable-card" data-detail="stat-standard">
+                            <div class="stat-number" data-target="100%">0%</div>
+                            <div class="stat-label">มาตรฐานการศึกษาวิชาชีพ</div>
+                            <span class="card-action-badge"><i class="fa-solid fa-arrow-right"></i> รายละเอียด</span>
+                        </div>
+                        <div class="stat-card clickable-card" data-detail="stat-students">
+                            <div class="stat-number" data-target="500+">0</div>
+                            <div class="stat-label">เครือข่ายนักศึกษา IT</div>
+                            <span class="card-action-badge"><i class="fa-solid fa-arrow-right"></i> รายละเอียด</span>
+                        </div>
+                        <div class="stat-card clickable-card" data-detail="stat-jobs">
+                            <div class="stat-number" data-target="100%">0%</div>
+                            <div class="stat-label">โอกาสได้งานสายเทคโนโลยี</div>
+                            <span class="card-action-badge"><i class="fa-solid fa-arrow-right"></i> รายละเอียด</span>
+                        </div>
+                        <div class="stat-card clickable-card" data-detail="stat-labs">
+                            <div class="stat-number" data-target="24/7">24/7</div>
+                            <div class="stat-label">ห้องปฏิบัติการ Cyber Lab</div>
+                            <span class="card-action-badge"><i class="fa-solid fa-arrow-right"></i> รายละเอียด</span>
+                        </div>
+                    </div>
+
+                    <!-- Features Section -->
+                    <div class="section-header">
+                        <span class="section-tag">IT CURRICULUM & SKILLS</span>
+                        <h2 class="section-title">หลักสูตรและทักษะเด็ดที่คุณจะได้เรียนรู้</h2>
+                        <p class="section-subtitle">ผสานเทคโนโลยีระดับสากล สร้างศักยภาพนักพัฒนาดิจิทัลยุคใหม่ (คลิกการ์ดเพื่อดูรายละเอียดวิชา)</p>
+                    </div>
+
+                    <div class="features-grid">
+                        <div class="feature-card clickable-card" data-detail="software">
+                            <div class="feature-icon">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h3 class="feature-title">Software & Web Dev</h3>
+                            <p class="feature-desc">เรียนรู้การเขียนโค้ด พัฒนาเว็บแอปพลิเคชัน และระบบซอฟต์แวร์ด้วย HTML5, CSS3, JavaScript, Node.js และ Docker</p>
+                            <span class="card-action-badge"><i class="fa-solid fa-circle-plus"></i> คลิกเพื่อเจาะลึกวิชาเรียน</span>
+                        </div>
+
+                        <div class="feature-card clickable-card" data-detail="network">
+                            <div class="feature-icon">
+                                <i class="fa-solid fa-network-wired"></i>
+                            </div>
+                            <h3 class="feature-title">Network & Cloud Architecture</h3>
+                            <p class="feature-desc">ออกแบบและติดตั้งระบบเครือข่ายคอมพิวเตอร์ ไคลเอนต์-เซิร์ฟเวอร์ คลาวด์คอมพิวติ้ง และการจัดการตู้ Container</p>
+                            <span class="card-action-badge"><i class="fa-solid fa-circle-plus"></i> คลิกเพื่อเจาะลึกวิชาเรียน</span>
+                        </div>
+
+                        <div class="feature-card clickable-card" data-detail="security">
+                            <div class="feature-icon">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <h3 class="feature-title">Cybersecurity & Data</h3>
+                            <p class="feature-desc">ความปลอดภัยทางสารสนเทศ การป้องกันภัยคุกคามทางไซเบอร์ การบริหารจัดการฐานข้อมูล MySQL และระบบไอที</p>
+                            <span class="card-action-badge"><i class="fa-solid fa-circle-plus"></i> คลิกเพื่อเจาะลึกวิชาเรียน</span>
+                        </div>
+                    </div>
+
+                    <!-- Department Info Explorer Grid (ข้อมูลภายในแผนกเทคโนโลยีสารสนเทศ) -->
+                    <div class="section-header" style="margin-top:70px;">
+                        <span class="section-tag">DEPARTMENT DIRECTORY</span>
+                        <h2 class="section-title">ข้อมูลศูนย์รวมแผนกเทคโนโลยีสารสนเทศ</h2>
+                        <p class="section-subtitle">คลิกที่การ์ดเพื่อกดเข้าไปดูข้อมูลหลักสูตร ห้องปฏิบัติการ บุคลากร และผลงานในแผนก</p>
+                    </div>
+
+                    <div class="dept-grid">
+                        <div class="dept-card clickable-card" data-detail="dept-degrees">
+                            <div class="dept-card-header">
+                                <div class="dept-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                                <div>
+                                    <h4 class="dept-card-title">หลักสูตร ปวช. / ปวส. / ป.ตรี</h4>
+                                    <span class="dept-card-tag">PROGRAMS & DEGREES</span>
+                                </div>
+                            </div>
+                            <p class="dept-card-desc">รายละเอียดระดับชั้นที่เปิดสอน วุฒิการศึกษา แผนการเรียนและทักษะเฉพาะสายงานไอที</p>
+                            <span class="card-action-badge"><i class="fa-solid fa-folder-open"></i> กดเข้าชมข้อมูลหลักสูตรแผนก</span>
+                        </div>
+
+                        <div class="dept-card clickable-card" data-detail="dept-labs">
+                            <div class="dept-card-header">
+                                <div class="dept-icon"><i class="fa-solid fa-microchip"></i></div>
+                                <div>
+                                    <h4 class="dept-card-title">ห้องปฏิบัติการ Cyber Labs</h4>
+                                    <span class="dept-card-tag">LABS & FACILITIES</span>
+                                </div>
+                            </div>
+                            <p class="dept-card-desc">สำรวจห้องแล็บซอฟต์แวร์ ห้องปฏิบัติการเครือข่ายคลาวด์ และอุปกรณ์ไซเบอร์ล้ำสมัย</p>
+                            <span class="card-action-badge"><i class="fa-solid fa-folder-open"></i> กดเข้าชมห้องปฏิบัติการ</span>
+                        </div>
+
+                        <div class="dept-card clickable-card" data-detail="dept-faculty">
+                            <div class="dept-card-header">
+                                <div class="dept-icon"><i class="fa-solid fa-users-gear"></i></div>
+                                <div>
+                                    <h4 class="dept-card-title">คณะครูและบุคลากรแผนก</h4>
+                                    <span class="dept-card-tag">FACULTY & STAFF</span>
+                                </div>
+                            </div>
+                            <p class="dept-card-desc">รายนามคณะครูผู้เชี่ยวชาญ หัวหน้าแผนกวิชา และอาจารย์ที่ปรึกษาประจำสาขาไอที</p>
+                            <span class="card-action-badge"><i class="fa-solid fa-folder-open"></i> กดเข้าชมบุคลากรในแผนก</span>
+                        </div>
+
+                        <div class="dept-card clickable-card" data-detail="dept-projects">
+                            <div class="dept-card-header">
+                                <div class="dept-icon"><i class="fa-solid fa-trophy"></i></div>
+                                <div>
+                                    <h4 class="dept-card-title">ผลงานนักศึกษา & MOU</h4>
+                                    <span class="dept-card-tag">SHOWCASE & PARTNERS</span>
+                                </div>
+                            </div>
+                            <p class="dept-card-desc">โครงงานนวัตกรรมซอฟต์แวร์ รางวัลประกวด และความร่วมมือกับสถานประกอบการไอที</p>
+                            <span class="card-action-badge"><i class="fa-solid fa-folder-open"></i> กดเข้าชมผลงานแผนก</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Live Terminal -->
+                    <div class="terminal-box">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <div class="terminal-title">it-nvc-server-monitor — bash — 80x24</div>
+                            <div style="font-size:0.75rem; color:var(--text-dim);"><i class="fa-solid fa-signal"></i> CONNECTED</div>
+                        </div>
+                        <div class="terminal-body" id="terminal-logs">
+                            <div class="cmd-response"><span class="cmd-prompt">root@it-nvc-server:~#</span> systemctl status it-department.service</div>
+                            <div class="cmd-response"><span class="cmd-prompt">root@it-nvc-server:~#</span> Initializing IT Department Node... OK</div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ==========================================================================
+                 ABOUT US SECTION (เกี่ยวกับเรา - แผนกเทคโนโลยีสารสนเทศ อาชีวนครศรีฯ)
+                 ========================================================================== -->
+            <section id="about" class="content-section">
+                <div class="container">
+                    
+                    <!-- About Hero Header -->
+                    <div class="about-hero">
+                        <div class="profile-card-wrapper">
+                            <div class="profile-card clickable-card" data-detail="nvc-vision">
+                                <div class="profile-img-ring">
+                                    <img src="assets/it_nvc_lab_detail.jpg" alt="นักศึกษาแผนกเทคโนโลยีสารสนเทศ">
+                                </div>
+                                <h3 class="profile-name">IT NVC CYBER ACADEMY</h3>
+                                <p class="profile-role">แผนกเทคโนโลยีสารสนเทศ อาชีวนครศรีฯ</p>
+                                <div class="profile-tags">
+                                    <span class="tag">Fullstack</span>
+                                    <span class="tag">Docker</span>
+                                    <span class="tag">Network</span>
+                                    <span class="tag">Cyber Security</span>
+                                </div>
+                                <span class="card-action-badge" style="margin-top:12px;"><i class="fa-solid fa-circle-info"></i> คลิกดูวิสัยทัศน์แผนก</span>
+                            </div>
+                        </div>
+
+                        <div class="about-info">
+                            <span class="section-tag">ABOUT OUR VISION</span>
+                            <h2 class="section-title">มุ่งสู่ความเป็นหนึ่งในเทคโนโลยีพัฒนาซอฟต์แวร์ & ไอที</h2>
+                            <p style="color:var(--text-muted); font-size:1.05rem; margin-bottom:20px; line-height:1.7;">
+                                แผนกเทคโนโลยีสารสนเทศ วิทยาลัยอาชีวศึกษานครศรีธรรมราช มุ่งเน้นการสร้างสรรค์นักศึกษารุ่นใหม่ให้มีทักษะระดับมืออาชีพ รองรับอุตสาหกรรมยุคดิจิทัลด้วยมาตรฐานการศึกษาสมัยใหม่
+                            </p>
+                            <p style="color:var(--text-muted); font-size:1.05rem; margin-bottom:30px; line-height:1.7;">
+                                เราประสานการเรียนการสอนภาคทฤษฎีเข้มข้นเข้ากับการปฏิบัติจริงในห้องปฏิบัติการ Cyber Lab เครื่องมือทันสมัยและการประมวลผลประสิทธิภาพสูง
+                            </p>
+                            
+                            <div style="display:flex; gap:20px; flex-wrap:wrap;">
+                                <div style="display:flex; align-items:center; gap:12px;">
+                                    <i class="fa-solid fa-circle-check" style="color:var(--primary); font-size:1.2rem;"></i>
+                                    <span style="font-weight:600;">มาตรฐานทักษะวิชาชีพระดับสากล</span>
+                                </div>
+                                <div style="display:flex; align-items:center; gap:12px;">
+                                    <i class="fa-solid fa-circle-check" style="color:var(--primary); font-size:1.2rem;"></i>
+                                    <span style="font-weight:600;">รองรับการทำงานในสายอาชีพเทค</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tech Stack Skills Progress -->
+                    <div class="section-header">
+                        <span class="section-tag">OUR TECH MATRIX</span>
+                        <h2 class="section-title">ทักษะและความเชี่ยวชาญทางเทคนิค</h2>
+                        <p class="section-subtitle">คลิกที่กล่องทักษะเพื่อดูรายละเอียดเครื่องมือที่ใช้สอน</p>
+                    </div>
+
+                    <div class="skills-grid">
+                        <div class="skill-box clickable-card" data-detail="skill-docker">
+                            <div class="skill-info">
+                                <span><i class="fa-brands fa-docker" style="color:var(--primary); margin-right:8px;"></i> Docker & Containers</span>
+                                <span>98%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-level="98"></div>
+                            </div>
+                            <span class="card-action-badge"><i class="fa-solid fa-arrow-right"></i> ดูรายละเอียดทักษะ</span>
+                        </div>
+
+                        <div class="skill-box clickable-card" data-detail="skill-node">
+                            <div class="skill-info">
+                                <span><i class="fa-brands fa-node-js" style="color:var(--success); margin-right:8px;"></i> Fullstack Node.js</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-level="95"></div>
+                            </div>
+                            <span class="card-action-badge"><i class="fa-solid fa-arrow-right"></i> ดูรายละเอียดทักษะ</span>
+                        </div>
+
+                        <div class="skill-box clickable-card" data-detail="skill-mysql">
+                            <div class="skill-info">
+                                <span><i class="fa-solid fa-database" style="color:var(--accent); margin-right:8px;"></i> MySQL & Data System</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-level="90"></div>
+                            </div>
+                            <span class="card-action-badge"><i class="fa-solid fa-arrow-right"></i> ดูรายละเอียดทักษะ</span>
+                        </div>
+
+                        <div class="skill-box clickable-card" data-detail="skill-ui">
+                            <div class="skill-info">
+                                <span><i class="fa-solid fa-palette" style="color:var(--secondary); margin-right:8px;"></i> Glassmorphism UI/UX</span>
+                                <span>96%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-level="96"></div>
+                            </div>
+                            <span class="card-action-badge"><i class="fa-solid fa-arrow-right"></i> ดูรายละเอียดทักษะ</span>
+                        </div>
+                    </div>
+
+                    <!-- Development Timeline -->
+                    <div class="section-header">
+                        <span class="section-tag">MILESTONES & ROADMAP</span>
+                        <h2 class="section-title">เส้นทางการพัฒนาโปรเจกต์แผนก IT</h2>
+                    </div>
+
+                    <div class="timeline-section">
+                        <div class="timeline">
+                            <div class="timeline-item left">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content clickable-card" data-detail="timeline-2026">
+                                    <div class="timeline-date">2026 - CURRENT</div>
+                                    <h4 class="timeline-title">Cyber Glass UI & Docker Compose Integration</h4>
+                                    <p style="font-size:0.9rem; color:var(--text-muted);">เปิดตัวระบบเรียนรู้และแพลตฟอร์มไซเบอร์สไตล์ Cyber Glassmorphism ลื่นไหลสมบูรณ์แบบ</p>
+                                    <span class="card-action-badge"><i class="fa-solid fa-arrow-right"></i> ดูรายละเอียด Milestone</span>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item right">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content clickable-card" data-detail="timeline-2025">
+                                    <div class="timeline-date">2025</div>
+                                    <h4 class="timeline-title">MySQL 8.4 Database Containerization</h4>
+                                    <p style="font-size:0.9rem; color:var(--text-muted);">เชื่อมต่อระบบฐานข้อมูลความเร็วสูงผ่าน Docker Network และ Volume Persistence</p>
+                                    <span class="card-action-badge"><i class="fa-solid fa-arrow-right"></i> ดูรายละเอียด Milestone</span>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item left">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content clickable-card" data-detail="timeline-2024">
+                                    <div class="timeline-date">2024</div>
+                                    <h4 class="timeline-title">Core Node.js HTTP Server Setup</h4>
+                                    <p style="font-size:0.9rem; color:var(--text-muted);">สร้างสถาปัตยกรรมพื้นฐาน Lightweight Server รองรับการจัดการเรียนการสอน IT</p>
+                                    <span class="card-action-badge"><i class="fa-solid fa-arrow-right"></i> ดูรายละเอียด Milestone</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <!-- ==========================================================================
+             FOOTER
+             ========================================================================== -->
+        <footer class="footer">
+            <div class="container footer-content">
+                <div class="footer-brand">
+                    <i class="fa-solid fa-laptop-code" style="color:var(--primary);"></i> IT NVC NAKHON SI THAMMARAT &copy; 2026
+                </div>
+                <div class="footer-status">
+                    <span class="pulse-dot"></span>
+                    <span>System Status: IT Department Operational on Port 3000</span>
+                </div>
+            </div>
+        </footer>
+
+        <!-- ==========================================================================
+             CYBER HOLOGRAPHIC DETAIL MODAL (POPUP VIEWER)
+             ========================================================================== -->
+        <div class="cyber-modal-overlay" id="cyber-modal">
+            <div class="cyber-modal-container">
+                <div class="cyber-modal-header">
+                    <div class="modal-title-group">
+                        <span class="modal-badge" id="modal-badge">IT CURRICULUM</span>
+                        <h3 class="modal-title" id="modal-title">รายละเอียดวิชา</h3>
+                    </div>
+                    <button class="modal-close-btn" id="modal-close" aria-label="Close modal">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="cyber-modal-body" id="modal-body">
+                    <!-- Dynamic Content populated via script.js -->
+                </div>
+                <div class="cyber-modal-footer">
+                    <div class="modal-footer-status">
+                        <span class="pulse-dot"></span> IT NVC NODE CONNECTED
+                    </div>
+                    <button class="btn btn-primary btn-sm" id="modal-ok-btn">
+                        <i class="fa-solid fa-check"></i> ปิดหน้าต่างนี้
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript Engine -->
+    <script src="script.js"></script>
+</body>
+</html>
